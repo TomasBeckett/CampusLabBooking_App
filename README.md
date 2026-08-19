@@ -1,93 +1,93 @@
 # Booking Lab Agape 🖥️
 
-Aplikasi desktop untuk manajemen dan reservasi kursi laboratorium komputer, dibangun untuk **Laboratorium Agape, Fakultas Teknologi Informasi, Universitas Kristen Duta Wacana (UKDW)**.
+A desktop application for managing and booking computer lab seats, built for **Lab Agape, Faculty of Information Technology, Universitas Kristen Duta Wacana (UKDW)**.
 
-Aplikasi ini memungkinkan mahasiswa memesan kursi lab berdasarkan sesi perkuliahan, organisasi kemahasiswaan melakukan booking lab secara penuh, serta admin mengelola data lab, pengguna, reservasi, dan laporan penggunaan — semua dari satu aplikasi Windows Forms yang terhubung ke database MySQL.
+The app lets students reserve a lab seat by class session, allows student organizations to book an entire lab, and gives admins full control over labs, users, reservations, and usage reports — all from a single Windows Forms application connected to a MySQL database.
 
-## Deskripsi Singkat
+## Short Description
 
-**Booking Lab Agape** adalah sistem informasi berbasis desktop (VB.NET WinForms) yang menggantikan proses pemesanan kursi lab manual dengan sistem digital. Booking dilakukan **per sesi**, mengikuti jadwal kuliah UKDW (bukan per jam bebas), lengkap dengan aturan operasional seperti jam buka-tutup lab, batas waktu minimal pemesanan (*lead time*), dan batas waktu pembatalan.
+**Booking Lab Agape** is a desktop information system (VB.NET WinForms) that replaces manual lab-seat booking with a digital workflow. Bookings are made **per class session** (following UKDW's actual lecture schedule, not free-form hourly slots), with built-in business rules such as lab operating hours, a minimum lead time before booking, and a cancellation cutoff.
 
-## Fitur Utama
+## Key Features
 
-- 🔐 **Login & manajemen sesi** — otentikasi pengguna dengan role `admin`, `user`, dan `organisasi`
-- 🪑 **Booking kursi lab (mahasiswa)** — pemilihan kursi visual per sesi kuliah, lengkap validasi bentrok jadwal
-- 🏢 **Booking lab oleh organisasi** — reservasi lab secara penuh untuk kegiatan organisasi kemahasiswaan
-- 📋 **Riwayat reservasi** — pengguna dapat melihat dan membatalkan reservasinya sendiri
-- 🛠️ **Dashboard Admin** — ringkasan statistik (total lab, total user, total reservasi, reservasi hari ini)
-- 🧑‍💼 **Manajemen data Lab & User (admin)** — CRUD lengkap untuk data laboratorium dan pengguna
-- 📅 **Manajemen reservasi (admin)** — melihat, mengubah, dan menghapus reservasi milik siapa pun
-- 📊 **Laporan & statistik penggunaan lab** — filter berdasarkan rentang tanggal dan lab
-- ⏱️ **Aturan booking otomatis**:
-  - Jam operasional: 07:00–21:00
-  - Booking minimal 60 menit dari waktu sekarang (*lead time*)
-  - Pembatalan hanya bisa dilakukan minimal 120 menit sebelum jam mulai
-  - Durasi booking minimum 30 menit
-  - Sesi mengikuti jadwal kuliah UKDW (Senin mulai 08:30; Selasa–Jumat mulai 07:30; Sabtu & Minggu lab tutup)
+- 🔐 **Login & session management** — authentication with `admin`, `user`, and `organisasi` roles
+- 🪑 **Seat booking (students)** — visual seat selection per class session, with schedule-conflict validation
+- 🏢 **Lab booking (organizations)** — full-lab reservations for student organization activities
+- 📋 **Reservation history** — users can view and cancel their own bookings
+- 🛠️ **Admin dashboard** — quick stats (total labs, total users, total reservations, today's reservations)
+- 🧑‍💼 **Lab & user management (admin)** — full CRUD for lab and user data
+- 📅 **Reservation management (admin)** — view, edit, and delete any user's reservation
+- 📊 **Usage reports & statistics** — filterable by date range and lab
+- ⏱️ **Automatic booking rules**:
+  - Operating hours: 07:00–21:00
+  - Minimum lead time of 60 minutes before the booking start time
+  - Cancellations allowed only up to 120 minutes before the session starts
+  - Minimum booking duration of 30 minutes
+  - Sessions follow UKDW's lecture schedule (Monday starts 08:30; Tuesday–Friday starts 07:30; lab closed on weekends)
 
-## Teknologi yang Digunakan
+## Tech Stack
 
-| Komponen       | Teknologi                                   |
-|----------------|----------------------------------------------|
-| Bahasa         | VB.NET (.NET 6.0)                            |
-| UI Framework   | Windows Forms (`net6.0-windows`)             |
-| Database       | MySQL                                        |
-| Konektor DB    | `MySql.Data` (MySql.Data.MySqlClient) v8.0.33 |
+| Component        | Technology                                    |
+|-------------------|-----------------------------------------------|
+| Language          | VB.NET (.NET 6.0)                              |
+| UI Framework      | Windows Forms (`net6.0-windows`)               |
+| Database          | MySQL                                          |
+| DB Connector      | `MySql.Data` (MySql.Data.MySqlClient) v8.0.33  |
 
-## Struktur Proyek
+## Project Structure
 
 ```
 CampusLabBooking_App-main/
 ├── Database/
-│   └── database_setup.sql      # Skrip pembuatan database & data awal (seed)
+│   └── database_setup.sql      # Database creation script + seed data
 ├── Forms/
-│   ├── FormLogin.vb            # Halaman login
-│   ├── FormDashboardUser.vb    # Dashboard mahasiswa
-│   ├── FormDashboardAdmin.vb   # Dashboard admin
-│   ├── FormBookingLab.vb       # Booking kursi lab (mahasiswa)
-│   ├── FormBookingOrganisasi.vb# Booking lab (organisasi)
-│   ├── FormRiwayatReservasi.vb # Riwayat & pembatalan reservasi
-│   ├── FormManajemenLab.vb     # CRUD data lab (admin)
-│   ├── FormManajemenUser.vb    # CRUD data pengguna (admin)
-│   ├── FormReservasi.vb        # Manajemen reservasi (admin)
-│   └── FormLaporan.vb          # Laporan & statistik
+│   ├── FormLogin.vb            # Login page
+│   ├── FormDashboardUser.vb    # Student dashboard
+│   ├── FormDashboardAdmin.vb   # Admin dashboard
+│   ├── FormBookingLab.vb       # Seat booking (students)
+│   ├── FormBookingOrganisasi.vb# Lab booking (organizations)
+│   ├── FormRiwayatReservasi.vb # Reservation history & cancellation
+│   ├── FormManajemenLab.vb     # Lab CRUD (admin)
+│   ├── FormManajemenUser.vb    # User CRUD (admin)
+│   ├── FormReservasi.vb        # Reservation management (admin)
+│   └── FormLaporan.vb          # Reports & statistics
 ├── Modules/
-│   ├── ModuleDatabase.vb       # Koneksi & helper query MySQL
-│   ├── ModuleSession.vb        # Manajemen sesi login pengguna
-│   └── ModuleBookingRules.vb   # Aturan bisnis jam operasional & validasi booking
-├── Program.vb                  # Entry point aplikasi
-├── App.config                  # Connection string database
-└── BookingLabAgape.vbproj      # File proyek .NET
+│   ├── ModuleDatabase.vb       # MySQL connection & query helpers
+│   ├── ModuleSession.vb        # User login session management
+│   └── ModuleBookingRules.vb   # Business rules: operating hours & booking validation
+├── Program.vb                  # Application entry point
+├── App.config                  # Database connection string
+└── BookingLabAgape.vbproj      # .NET project file
 ```
 
-## Prasyarat
+## Prerequisites
 
-- [.NET SDK 6.0](https://dotnet.microsoft.com/download/dotnet/6.0) atau Visual Studio 2022+ dengan workload **.NET Desktop Development**
-- [MySQL Server](https://dev.mysql.com/downloads/mysql/) (lokal atau remote)
-- Sistem operasi Windows (aplikasi menggunakan Windows Forms)
+- [.NET SDK 6.0](https://dotnet.microsoft.com/download/dotnet/6.0) or Visual Studio 2022+ with the **.NET Desktop Development** workload
+- [MySQL Server](https://dev.mysql.com/downloads/mysql/) (local or remote)
+- Windows OS (the app uses Windows Forms)
 
-## Instalasi & Menjalankan Aplikasi
+## Installation & Running the App
 
-### 1. Clone repository
+### 1. Clone the repository
 
 ```bash
-git clone <url-repository-ini>
+git clone <this-repository-url>
 cd CampusLabBooking_App-main
 ```
 
-### 2. Siapkan database
+### 2. Set up the database
 
-Jalankan skrip `Database/database_setup.sql` pada MySQL Server untuk membuat database `booking_lab_agape` beserta tabel dan data awal:
+Run `Database/database_setup.sql` on your MySQL server to create the `booking_lab_agape` database along with its tables and seed data:
 
 ```bash
 mysql -u root -p < Database/database_setup.sql
 ```
 
-> Database & tabel juga akan otomatis dibuat saat aplikasi pertama kali dijalankan (lihat `ModuleDatabase.InitializeDatabase`), namun menjalankan skrip SQL secara manual lebih disarankan untuk memastikan data awal lengkap.
+> The database and tables are also created automatically on first run (see `ModuleDatabase.InitializeDatabase`), but running the SQL script manually is recommended to ensure the seed data is complete.
 
-### 3. Sesuaikan koneksi database
+### 3. Configure the database connection
 
-Koneksi database diatur di dua tempat — sesuaikan keduanya dengan konfigurasi MySQL Anda:
+The connection is configured in two places — update both to match your MySQL setup:
 
 **`App.config`**
 ```xml
@@ -105,7 +105,7 @@ Private Const DB_PASSWORD As String = ""
 Private Const DB_PORT As String = "3306"
 ```
 
-### 4. Build & jalankan
+### 4. Build & run
 
 ```bash
 dotnet restore
@@ -113,31 +113,31 @@ dotnet build
 dotnet run
 ```
 
-Atau buka `BookingLabAgape.sln` di Visual Studio, lalu tekan **F5**.
+Or open `BookingLabAgape.sln` in Visual Studio and press **F5**.
 
-## Akun Default
+## Default Accounts
 
-Setelah database di-setup, akun berikut tersedia untuk uji coba:
+Once the database is set up, the following test accounts are available:
 
-| Role         | ID User      | Password  |
+| Role         | User ID      | Password  |
 |--------------|--------------|-----------|
 | Admin        | `admin`      | `admin123`|
-| Mahasiswa    | `71230973`   | `123456`  |
-| Organisasi   | `organisasi` | `org123`  |
+| Student      | `71230973`   | `123456`  |
+| Organization | `organisasi` | `org123`  |
 
-> ⚠️ Ganti password default ini sebelum digunakan di lingkungan produksi.
+> ⚠️ Change these default credentials before using the app in a production environment.
 
-## Skema Database (Ringkas)
+## Database Schema (Summary)
 
-- **`user`** — data akun (mahasiswa, admin, organisasi), primary key `IDUser` (NIM/NIP)
-- **`lab`** — data laboratorium (nama, kapasitas, lokasi)
-- **`reservasi`** — data pemesanan kursi, relasi ke `user` dan `lab`, dengan index pada `Tanggal` dan `(IDLab, NomorKursi, Tanggal)` untuk mempercepat pengecekan bentrok jadwal
+- **`user`** — account data (students, admins, organizations), primary key `IDUser` (student/staff ID)
+- **`lab`** — lab data (name, capacity, location)
+- **`reservasi`** — booking records, linked to `user` and `lab`, with indexes on `Tanggal` (date) and `(IDLab, NomorKursi, Tanggal)` to speed up conflict checks
 
-## Catatan Pengembangan
+## Development Notes
 
-- Password saat ini disimpan sebagai **plain text** — untuk penggunaan produksi, disarankan menambahkan hashing (mis. BCrypt).
-- Beberapa query masih dibangun via string concatenation langsung; pertimbangkan migrasi ke *parameterized query* untuk mencegah SQL injection saat pengembangan lebih lanjut.
+- Passwords are currently stored as **plain text** — hashing (e.g., BCrypt) is recommended before any production use.
+- Some queries are still built via direct string concatenation; consider migrating to *parameterized queries* to prevent SQL injection in future development.
 
-## Lisensi
+## License
 
-Belum ditentukan. Tambahkan berkas `LICENSE` sesuai kebutuhan (mis. MIT) jika proyek ini akan bersifat open source.
+Not yet specified. Add a `LICENSE` file (e.g., MIT) as needed if this project will be open source.
